@@ -1,9 +1,8 @@
 package com.example.thecodecup.di
 
 import android.content.Context
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.room.Room
+import com.example.thecodecup.data.local.DatabaseSeed
 import com.example.thecodecup.data.local.TheCodeCupDatabase
 import com.example.thecodecup.data.repository.CartRepository
 import com.example.thecodecup.data.repository.CartRepositoryImpl
@@ -15,33 +14,61 @@ import com.example.thecodecup.data.repository.RewardsRepository
 import com.example.thecodecup.data.repository.RewardsRepositoryImpl
 import com.example.thecodecup.data.repository.UserRepository
 import com.example.thecodecup.data.repository.UserRepositoryImpl
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
-class AppContainer(context: Context) {
+interface AppContainer {
+    val coffeeRepository: CoffeeRepository
+    val cartRepository: CartRepository
+    val orderRepository: OrderRepository
+    val userRepository: UserRepository
+    val rewardsRepository: RewardsRepository
+}
+
+class DefaultAppContainer(context: Context) : AppContainer {
 
     private val database: TheCodeCupDatabase = Room.databaseBuilder(
         context.applicationContext,
         TheCodeCupDatabase::class.java,
         "the_code_cup_db"
-    ).build()
-
-    val coffeeRepository: CoffeeRepository = CoffeeRepositoryImpl(database.coffeeItemDao())
-    val cartRepository: CartRepository = CartRepositoryImpl(database.cartItemDao())
-    val orderRepository: OrderRepository = OrderRepositoryImpl(
-        database.orderDao(),
-        database.orderItemDao()
     )
-    val userRepository: UserRepository = UserRepositoryImpl(database.userProfileDao())
-    val rewardsRepository: RewardsRepository = RewardsRepositoryImpl(
-        database.loyaltyCardDao(),
-        database.rewardPointsEntryDao(),
-        database.redeemableItemDao()
-    )
+        .fallbackToDestructiveMigration(true)
+        .build()
 
-    val factory: ViewModelProvider.Factory = object : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            // TODO: instantiate ViewModels with repositories
-            return super.create(modelClass)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    init {
+        scope.launch {
+            DatabaseSeed.seedIfNeeded(database)
         }
+    }
+
+    override val coffeeRepository: CoffeeRepository by lazy {
+        CoffeeRepositoryImpl(database.coffeeItemDao())
+    }
+
+    override val cartRepository: CartRepository by lazy {
+        CartRepositoryImpl(database.cartItemDao())
+    }
+
+    override val orderRepository: OrderRepository by lazy {
+        OrderRepositoryImpl(
+            database.orderDao(),
+            database.orderItemDao()
+        )
+    }
+
+    override val userRepository: UserRepository by lazy {
+        UserRepositoryImpl(database.userProfileDao())
+    }
+
+    override val rewardsRepository: RewardsRepository by lazy {
+        RewardsRepositoryImpl(
+            database.loyaltyCardDao(),
+            database.rewardPointsEntryDao(),
+            database.redeemableItemDao()
+        )
     }
 }

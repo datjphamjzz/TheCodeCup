@@ -2,6 +2,7 @@ package com.example.thecodecup
 
 import android.app.Application
 import com.example.thecodecup.di.AppContainer
+import com.example.thecodecup.di.DefaultAppContainer
 
 class TheCodeCupApplication : Application() {
 
@@ -10,6 +11,6 @@ class TheCodeCupApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        container = AppContainer(this)
+        container = DefaultAppContainer(this)
     }
 }

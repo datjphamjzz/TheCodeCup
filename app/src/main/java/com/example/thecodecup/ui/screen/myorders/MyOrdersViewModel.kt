@@ -1,9 +1,10 @@
-package com.example.thecodecup.ui.screen
+package com.example.thecodecup.ui.screen.myorders
 
-import androidx.compose.runtime.Composable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.thecodecup.TheCodeCupApplication
 import com.example.thecodecup.data.model.Order
 import com.example.thecodecup.data.model.OrderStatus
 import com.example.thecodecup.data.repository.OrderRepository
@@ -11,6 +12,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.viewmodel.initializer
 
 class MyOrdersViewModel(
     private val orderRepository: OrderRepository
@@ -37,19 +40,15 @@ class MyOrdersViewModel(
         }
     }
 
-    class Factory(
-        private val orderRepository: OrderRepository
-    ) : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return MyOrdersViewModel(orderRepository) as T
+    companion object {
+        val Factory: ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                val application = (this[APPLICATION_KEY] as TheCodeCupApplication)
+                val orderRepository = application.container.orderRepository
+                MyOrdersViewModel(
+                    orderRepository = orderRepository
+                )
+            }
         }
     }
-}
-
-@Composable
-fun MyOrdersScreen(
-    viewModel: MyOrdersViewModel
-) {
-    // TODO: two sections - ongoing orders and completed orders, using OrderCard with swipe to complete
 }

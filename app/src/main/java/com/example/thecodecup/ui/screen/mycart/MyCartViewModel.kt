@@ -1,9 +1,12 @@
-package com.example.thecodecup.ui.screen
+package com.example.thecodecup.ui.screen.mycart
 
-import androidx.compose.runtime.Composable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.thecodecup.TheCodeCupApplication
 import com.example.thecodecup.data.model.CartItem
 import com.example.thecodecup.data.repository.CartRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,7 +28,9 @@ class MyCartViewModel(
     }
 
     fun removeItem(item: CartItem) {
-        viewModelScope.launch { cartRepository.removeFromCart(item) }
+        viewModelScope.launch {
+            cartRepository.removeFromCart(item)
+        }
     }
 
     fun checkout() {
@@ -35,20 +40,15 @@ class MyCartViewModel(
     val totalPrice: Double
         get() = _cartItems.value.sumOf { it.quantity * it.unitPrice }
 
-    class Factory(
-        private val cartRepository: CartRepository
-    ) : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return MyCartViewModel(cartRepository) as T
+    companion object {
+        val Factory: ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                val application = (this[APPLICATION_KEY] as TheCodeCupApplication)
+                val cartRepository = application.container.cartRepository
+                MyCartViewModel(
+                    cartRepository = cartRepository
+                )
+            }
         }
     }
-}
-
-@Composable
-fun MyCartScreen(
-    viewModel: MyCartViewModel,
-    onCheckout: (Int) -> Unit
-) {
-    // TODO: render cart items with CartItemCard, total price display, checkout button
 }

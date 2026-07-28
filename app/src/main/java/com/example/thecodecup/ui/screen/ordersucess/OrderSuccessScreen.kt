@@ -1,4 +1,4 @@
-package com.example.thecodecup.ui.screen
+package com.example.thecodecup.ui.screen.ordersucess
 
 import androidx.compose.runtime.Composable
 

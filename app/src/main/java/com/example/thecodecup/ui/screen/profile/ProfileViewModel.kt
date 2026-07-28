@@ -1,6 +1,5 @@
-package com.example.thecodecup.ui.screen
+package com.example.thecodecup.ui.screen.profile
 
-import androidx.compose.runtime.Composable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -10,6 +9,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.thecodecup.TheCodeCupApplication
 
 class ProfileViewModel(
     private val userRepository: UserRepository
@@ -38,19 +41,15 @@ class ProfileViewModel(
         }
     }
 
-    class Factory(
-        private val userRepository: UserRepository
-    ) : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return ProfileViewModel(userRepository) as T
+    companion object {
+        val Factory: ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                val application = (this[APPLICATION_KEY] as TheCodeCupApplication)
+                val userRepository = application.container.userRepository
+                ProfileViewModel(
+                    userRepository = userRepository
+                )
+            }
         }
     }
-}
-
-@Composable
-fun ProfileScreen(
-    viewModel: ProfileViewModel
-) {
-    // TODO: display/edit user profile with fields (name, email, phone, avatar), edit/save toggle
 }

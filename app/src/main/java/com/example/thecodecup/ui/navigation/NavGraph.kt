@@ -2,72 +2,80 @@ package com.example.thecodecup.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.example.thecodecup.di.AppContainer
-import com.example.thecodecup.ui.screen.DetailsScreen
-import com.example.thecodecup.ui.screen.HomeScreen
-import com.example.thecodecup.ui.screen.MyCartScreen
-import com.example.thecodecup.ui.screen.MyOrdersScreen
-import com.example.thecodecup.ui.screen.OrderSuccessScreen
-import com.example.thecodecup.ui.screen.ProfileScreen
-import com.example.thecodecup.ui.screen.RedeemRewardsScreen
-import com.example.thecodecup.ui.screen.RewardsScreen
+import androidx.navigation.navArgument
+import com.example.thecodecup.ui.screen.details.DetailsScreenRoute
+import com.example.thecodecup.ui.screen.home.HomeScreenRoute
+import com.example.thecodecup.ui.screen.mycart.MyCartScreenRoute
+import com.example.thecodecup.ui.screen.myorders.MyOrdersScreenRoute
+import com.example.thecodecup.ui.screen.ordersucess.OrderSuccessScreen
+import com.example.thecodecup.ui.screen.profile.ProfileScreenRoute
+import com.example.thecodecup.ui.screen.redeemrewards.RedeemRewardsScreenRoute
+import com.example.thecodecup.ui.screen.rewards.RewardsScreenRoute
 
 @Composable
 fun NavGraph(
     navController: NavHostController,
-    appContainer: AppContainer
 ) {
     NavHost(
         navController = navController,
         startDestination = NavRoutes.HOME
     ) {
         composable(NavRoutes.HOME) {
-            HomeScreen(
-                // TODO: pass repositories and nav actions
+            HomeScreenRoute(
+                onCoffeeItemClick = { id ->
+                    navController.navigate(NavRoutes.details(id))
+                },
             )
         }
         composable(
             route = NavRoutes.DETAILS,
-            arguments = listOf(androidx.navigation.NavType.IntType("coffeeItemId"))
-        ) {
-            DetailsScreen(
-                // TODO: pass arguments and repositories
+            arguments = listOf(
+                navArgument("coffeeItemId") { type = NavType.IntType }
+            )
+        ) { backStackEntry ->
+            val coffeeItemId = backStackEntry.arguments?.getInt("coffeeItemId") ?: return@composable
+            DetailsScreenRoute(
+                coffeeItemId = coffeeItemId,
+                onBackClick = { navController.popBackStack() },
+                onCartClick = { navController.navigate(NavRoutes.MY_CART) }
             )
         }
         composable(NavRoutes.MY_CART) {
-            MyCartScreen(
-                // TODO
+            MyCartScreenRoute(
+                onCheckout = { orderId ->
+                    navController.navigate(NavRoutes.orderSuccess(orderId))
+                }
             )
         }
         composable(
             route = NavRoutes.ORDER_SUCCESS,
-            arguments = listOf(androidx.navigation.NavType.IntType("orderId"))
-        ) {
+            arguments = listOf(
+                navArgument("orderId") { type = NavType.IntType }
+            )
+        ) { backStackEntry ->
+            val orderId = backStackEntry.arguments?.getInt("orderId") ?: return@composable
             OrderSuccessScreen(
-                // TODO
+                orderId = orderId,
+                onTrackOrder = { navController.navigate(NavRoutes.MY_ORDERS) },
+                onBackToHome = { navController.navigate(NavRoutes.HOME) }
             )
         }
         composable(NavRoutes.MY_ORDERS) {
-            MyOrdersScreen(
-                // TODO
-            )
+            MyOrdersScreenRoute()
         }
         composable(NavRoutes.REWARDS) {
-            RewardsScreen(
-                // TODO
+            RewardsScreenRoute(
+                onRedeemClick = { navController.navigate(NavRoutes.REDEEM_REWARDS) }
             )
         }
         composable(NavRoutes.REDEEM_REWARDS) {
-            RedeemRewardsScreen(
-                // TODO
-            )
+            RedeemRewardsScreenRoute()
         }
         composable(NavRoutes.PROFILE) {
-            ProfileScreen(
-                // TODO
-            )
+            ProfileScreenRoute()
         }
     }
 }

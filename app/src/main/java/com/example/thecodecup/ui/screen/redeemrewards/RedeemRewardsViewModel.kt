@@ -1,15 +1,18 @@
-package com.example.thecodecup.ui.screen
+package com.example.thecodecup.ui.screen.redeemrewards
 
-import androidx.compose.runtime.Composable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.thecodecup.TheCodeCupApplication
 import com.example.thecodecup.data.model.RedeemableItem
 import com.example.thecodecup.data.repository.RewardsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 
 class RedeemRewardsViewModel(
     private val rewardsRepository: RewardsRepository
@@ -36,19 +39,15 @@ class RedeemRewardsViewModel(
         }
     }
 
-    class Factory(
-        private val rewardsRepository: RewardsRepository
-    ) : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return RedeemRewardsViewModel(rewardsRepository) as T
+    companion object {
+        val Factory: ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                val application = (this[APPLICATION_KEY] as TheCodeCupApplication)
+                val rewardsRepository = application.container.rewardsRepository
+                RedeemRewardsViewModel(
+                    rewardsRepository = rewardsRepository
+                )
+            }
         }
     }
-}
-
-@Composable
-fun RedeemRewardsScreen(
-    viewModel: RedeemRewardsViewModel
-) {
-    // TODO: display total points, list of RedeemableItemCard items with redeem buttons, disable when insufficient points
 }

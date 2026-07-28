@@ -9,5 +9,6 @@ data class CoffeeItem(
     val name: String,
     val description: String,
     val basePrice: Double,
-    val imageRes: String
+    val imageRes: Int,
+    val type: ItemType
 )

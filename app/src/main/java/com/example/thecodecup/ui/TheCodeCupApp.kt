@@ -9,6 +9,6 @@ import com.example.thecodecup.ui.theme.TheCodeCupTheme
 fun TheCodeCupApp() {
     val app = LocalContext.current.applicationContext as TheCodeCupApplication
     TheCodeCupTheme {
-        MainScaffold(appContainer = app.container)
+        MainScaffold()
     }
 }

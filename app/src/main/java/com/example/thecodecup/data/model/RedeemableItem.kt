@@ -9,5 +9,5 @@ data class RedeemableItem(
     val name: String,
     val description: String,
     val pointsCost: Int,
-    val imageRes: String
+    val imageRes: Int
 )

@@ -2,6 +2,7 @@ package com.example.thecodecup.data.local
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
 import com.example.thecodecup.data.model.CartItem
 import com.example.thecodecup.data.model.CoffeeItem
 import com.example.thecodecup.data.model.LoyaltyCard
@@ -22,9 +23,10 @@ import com.example.thecodecup.data.model.UserProfile
         RewardPointsEntry::class,
         RedeemableItem::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
+@TypeConverters(Converters::class)
 abstract class TheCodeCupDatabase : RoomDatabase() {
     abstract fun coffeeItemDao(): CoffeeItemDao
     abstract fun userProfileDao(): UserProfileDao

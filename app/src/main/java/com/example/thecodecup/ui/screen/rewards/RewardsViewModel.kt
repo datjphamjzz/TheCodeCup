@@ -1,6 +1,5 @@
-package com.example.thecodecup.ui.screen
+package com.example.thecodecup.ui.screen.rewards
 
-import androidx.compose.runtime.Composable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -11,6 +10,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.thecodecup.TheCodeCupApplication
 
 class RewardsViewModel(
     private val rewardsRepository: RewardsRepository
@@ -41,20 +44,15 @@ class RewardsViewModel(
         viewModelScope.launch { rewardsRepository.resetStamps() }
     }
 
-    class Factory(
-        private val rewardsRepository: RewardsRepository
-    ) : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return RewardsViewModel(rewardsRepository) as T
+    companion object {
+        val Factory: ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                val application = (this[APPLICATION_KEY] as TheCodeCupApplication)
+                val rewardsRepository = application.container.rewardsRepository
+                RewardsViewModel(
+                    rewardsRepository = rewardsRepository
+                )
+            }
         }
     }
-}
-
-@Composable
-fun RewardsScreen(
-    viewModel: RewardsViewModel,
-    onRedeemClick: () -> Unit
-) {
-    // TODO: display loyalty card with stamp progress, total points, points history list, redeem button
 }
