@@ -1,6 +1,12 @@
 package com.example.thecodecup.ui.navigation
 
 object NavRoutes {
+    const val HOME_TAB = "home_tab"
+    const val CART_TAB = "cart_tab"
+    const val ORDERS_TAB = "orders_tab"
+    const val REWARDS_TAB = "rewards_tab"
+    const val PROFILE_TAB = "profile_tab"
+
     const val HOME = "home"
     const val DETAILS = "details/{coffeeItemId}"
     const val MY_CART = "my_cart"

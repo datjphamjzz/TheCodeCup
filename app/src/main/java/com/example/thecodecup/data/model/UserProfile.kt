@@ -9,5 +9,6 @@ data class UserProfile(
     val name: String,
     val email: String,
     val phone: String,
-    val avatarUri: String?
+    val avatarUri: String?,
+    val address: String = ""
 )

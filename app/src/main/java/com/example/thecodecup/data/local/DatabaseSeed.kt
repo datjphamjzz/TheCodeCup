@@ -35,7 +35,7 @@ object DatabaseSeed {
         if (database.coffeeItemDao().getCoffeeItemById(1) != null) return
         database.coffeeItemDao().insertAll(coffeeItems)
         database.redeemableItemDao().insertAll(redeemableItems)
-        database.userProfileDao().insert(UserProfile(1, "User", "user@example.com", "", null))
+        database.userProfileDao().insert(UserProfile(1, "User", "user@example.com", "0123456789", null, "123 Coffee Street"))
         database.loyaltyCardDao().insert(LoyaltyCard(1, 0))
     }
 }

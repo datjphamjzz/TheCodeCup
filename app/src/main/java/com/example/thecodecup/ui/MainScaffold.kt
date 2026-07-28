@@ -1,5 +1,6 @@
 package com.example.thecodecup.ui
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,19 +15,19 @@ import com.example.thecodecup.ui.navigation.NavRoutes
 fun MainScaffold() {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = navBackStackEntry?.destination?.route
+    val currentParentRoute = navBackStackEntry?.destination?.parent?.route
 
     Scaffold(
         bottomBar = {
             BottomNavBar(
-                currentRoute = currentRoute,
+                currentRoute = currentParentRoute,
                 onNavigate = { route ->
                     navController.navigate(route) {
                         popUpTo(navController.graph.findStartDestination().id) {
                             saveState = true
                         }
-//                        launchSingleTop = true
-//                        restoreState = true
+                        launchSingleTop = true
+                        restoreState = true
                     }
                 }
             )

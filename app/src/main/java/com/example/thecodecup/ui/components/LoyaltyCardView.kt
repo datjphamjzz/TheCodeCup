@@ -76,7 +76,7 @@ fun LoyaltyCardView(
                         painter = painterResource(R.drawable.ic_drink),
                         contentDescription = if (isEarned) "Earned Stamp" else "Unearned Stamp",
                         tint = if (isEarned) onTertiaryContainerLight else Color(0xffffdddd),
-                        modifier = Modifier.size(28.dp)
+                        modifier = Modifier.size(32.dp)
                     )
                 }
             }
