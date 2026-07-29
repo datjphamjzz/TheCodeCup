@@ -27,6 +27,7 @@ import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -39,8 +40,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.thecodecup.data.model.Order
-import com.example.thecodecup.ui.theme.onPrimaryContainerLight
-import com.example.thecodecup.ui.theme.primaryLight
+import com.example.thecodecup.ui.components.StarRating
+
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -56,7 +57,8 @@ fun MyOrdersScreenRoute() {
     MyOrdersScreen(
         ongoingOrders = ongoingOrders,
         completedOrders = completedOrders,
-        onMarkCompleted = viewModel::markAsCompleted
+        onMarkCompleted = viewModel::markAsCompleted,
+        onRateOrder = viewModel::rateOrder
     )
 }
 
@@ -66,6 +68,7 @@ fun MyOrdersScreen(
     ongoingOrders: List<OrderWithItems>,
     completedOrders: List<OrderWithItems>,
     onMarkCompleted: (Order) -> Unit,
+    onRateOrder: (Int, Int) -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -79,7 +82,7 @@ fun MyOrdersScreen(
                 fontSize = 24.sp
             )
             Spacer(modifier = Modifier.height(5.dp))
-            HorizontalDivider(thickness = 2.dp, color = Color.Black)
+            HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.outlineVariant)
         }
 
         if (ongoingOrders.isEmpty() && completedOrders.isEmpty()) {
@@ -109,46 +112,48 @@ fun MyOrdersScreen(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                     )
                     ongoingOrders.forEach { orderWithItems ->
-                        var removed by remember { mutableStateOf(false) }
+                        key(orderWithItems.order.id) {
+                            var removed by remember { mutableStateOf(false) }
 
-                        val dismissState = rememberSwipeToDismissBoxState(
-                            confirmValueChange = { dismissValue ->
-                                if (dismissValue == SwipeToDismissBoxValue.EndToStart && !removed) {
-                                    removed = true
-                                    onMarkCompleted(orderWithItems.order)
-                                    true
-                                } else {
-                                    false
-                                }
-                            }
-                        )
-
-                        if (!removed) {
-                            SwipeToDismissBox(
-                                state = dismissState,
-                                enableDismissFromStartToEnd = false,
-                                backgroundContent = {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .padding(horizontal = 16.dp, vertical = 6.dp)
-                                            .clip(RoundedCornerShape(16.dp))
-                                            .background(Color(0xFFFF4444))
-                                            .padding(horizontal = 20.dp),
-                                        contentAlignment = Alignment.CenterEnd
-                                    ) {
-                                        Text(
-                                            text = "Complete",
-                                            color = Color.White,
-                                            style = MaterialTheme.typography.displayLarge,
-                                            fontSize = 14.sp
-                                        )
+                            val dismissState = rememberSwipeToDismissBoxState(
+                                confirmValueChange = { dismissValue ->
+                                    if (dismissValue == SwipeToDismissBoxValue.EndToStart && !removed) {
+                                        removed = true
+                                        onMarkCompleted(orderWithItems.order)
+                                        true
+                                    } else {
+                                        false
                                     }
                                 }
-                            ) {
-                                OrderCard(orderWithItems = orderWithItems, isOngoing = true)
+                            )
+
+                            if (!removed) {
+                                SwipeToDismissBox(
+                                    state = dismissState,
+                                    enableDismissFromStartToEnd = false,
+                                    backgroundContent = {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .padding(horizontal = 16.dp, vertical = 6.dp)
+                                                .clip(RoundedCornerShape(16.dp))
+                                                .background(Color(0xFFFF4444))
+                                                .padding(horizontal = 20.dp),
+                                            contentAlignment = Alignment.CenterEnd
+                                        ) {
+                                            Text(
+                                                text = "Complete",
+                                                color = Color.White,
+                                                style = MaterialTheme.typography.displayLarge,
+                                                fontSize = 14.sp
+                                            )
+                                        }
+                                    }
+                                ) {
+                                    OrderCard(orderWithItems = orderWithItems, isOngoing = true)
+                                }
+                                Spacer(modifier = Modifier.height(8.dp))
                             }
-                            Spacer(modifier = Modifier.height(8.dp))
                         }
                     }
                 }
@@ -161,7 +166,11 @@ fun MyOrdersScreen(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                     )
                     completedOrders.forEach { orderWithItems ->
-                        OrderCard(orderWithItems = orderWithItems, isOngoing = false)
+                        OrderCard(
+                            orderWithItems = orderWithItems,
+                            isOngoing = false,
+                            onRateOrder = onRateOrder
+                        )
                         Spacer(modifier = Modifier.height(8.dp))
                     }
                 }
@@ -173,7 +182,11 @@ fun MyOrdersScreen(
 }
 
 @Composable
-private fun OrderCard(orderWithItems: OrderWithItems, isOngoing: Boolean) {
+private fun OrderCard(
+    orderWithItems: OrderWithItems,
+    isOngoing: Boolean,
+    onRateOrder: (Int, Int) -> Unit = { _, _ -> }
+) {
     val order = orderWithItems.order
     val dateFormat = SimpleDateFormat("MMM dd, yyyy HH:mm", LocalLocale.current.platformLocale)
     val formattedDate = dateFormat.format(Date(order.orderDate))
@@ -184,7 +197,7 @@ private fun OrderCard(orderWithItems: OrderWithItems, isOngoing: Boolean) {
             .padding(horizontal = 16.dp, vertical = 6.dp),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isOngoing) primaryLight else MaterialTheme.colorScheme.surfaceVariant
+            containerColor = if (isOngoing) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
@@ -270,6 +283,21 @@ private fun OrderCard(orderWithItems: OrderWithItems, isOngoing: Boolean) {
                     text = "$${String.format("%.2f", order.totalAmount)}",
                     style = MaterialTheme.typography.displayLarge,
                     fontSize = 14.sp
+                )
+            }
+
+            if (!isOngoing) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = if (order.rating == 0) "Tap to rate" else "Your rating",
+                    style = MaterialTheme.typography.displayMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 11.sp
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                StarRating(
+                    rating = order.rating,
+                    onRatingChange = { onRateOrder(order.id, it) }
                 )
             }
         }

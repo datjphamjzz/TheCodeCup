@@ -4,6 +4,7 @@ import com.example.thecodecup.R
 import com.example.thecodecup.data.model.CoffeeItem
 import com.example.thecodecup.data.model.ItemType
 import com.example.thecodecup.data.model.LoyaltyCard
+import com.example.thecodecup.data.model.PromoCode
 import com.example.thecodecup.data.model.RedeemableItem
 import com.example.thecodecup.data.model.UserProfile
 
@@ -24,6 +25,12 @@ object DatabaseSeed {
         CoffeeItem(10, "Earl Grey", "Classic bergamot-infused black tea", 3.00, R.drawable.p_earl_grey, ItemType.TEA),
     )
 
+    private val promoSeeds = listOf(
+        PromoCode("PROMO10", 10),
+        PromoCode("COFFEE20", 20),
+        PromoCode("CODE50", 50),
+    )
+
     private val redeemableItems = listOf(
         RedeemableItem(1, "Free Coffee", "Redeem for any regular coffee drink", 50, placeholderImage),
         RedeemableItem(2, "Free Tea", "Redeem for any tea drink", 40, placeholderImage),
@@ -37,5 +44,6 @@ object DatabaseSeed {
         database.redeemableItemDao().insertAll(redeemableItems)
         database.userProfileDao().insert(UserProfile(1, "User", "user@example.com", "0123456789", null, "123 Coffee Street"))
         database.loyaltyCardDao().insert(LoyaltyCard(1, 0))
+        database.promoCodeDao().insertAll(promoSeeds)
     }
 }

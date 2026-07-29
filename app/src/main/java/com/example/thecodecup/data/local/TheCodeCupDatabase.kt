@@ -8,7 +8,9 @@ import com.example.thecodecup.data.model.CoffeeItem
 import com.example.thecodecup.data.model.LoyaltyCard
 import com.example.thecodecup.data.model.Order
 import com.example.thecodecup.data.model.OrderItem
+import com.example.thecodecup.data.model.PromoCode
 import com.example.thecodecup.data.model.RedeemableItem
+import com.example.thecodecup.data.model.RedeemedReward
 import com.example.thecodecup.data.model.RewardPointsEntry
 import com.example.thecodecup.data.model.UserProfile
 
@@ -21,9 +23,11 @@ import com.example.thecodecup.data.model.UserProfile
         OrderItem::class,
         LoyaltyCard::class,
         RewardPointsEntry::class,
-        RedeemableItem::class
+        RedeemableItem::class,
+        RedeemedReward::class,
+        PromoCode::class
     ],
-    version = 4,
+    version = 8,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -36,4 +40,6 @@ abstract class TheCodeCupDatabase : RoomDatabase() {
     abstract fun loyaltyCardDao(): LoyaltyCardDao
     abstract fun rewardPointsEntryDao(): RewardPointsEntryDao
     abstract fun redeemableItemDao(): RedeemableItemDao
+    abstract fun redeemedRewardDao(): RedeemedRewardDao
+    abstract fun promoCodeDao(): PromoCodeDao
 }

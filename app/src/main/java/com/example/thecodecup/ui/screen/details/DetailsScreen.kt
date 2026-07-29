@@ -48,8 +48,8 @@ import com.example.thecodecup.data.model.ItemOptionsConfig
 import com.example.thecodecup.data.model.ItemType
 import com.example.thecodecup.data.model.OptionChoice
 import com.example.thecodecup.data.model.OptionDef
-import com.example.thecodecup.ui.theme.onPrimaryContainerLight
-import com.example.thecodecup.ui.theme.primaryLight
+
+
 
 @Composable
 fun DetailsScreenRoute(
@@ -256,7 +256,7 @@ fun DetailsScreen(
                             else -> R.drawable.ic_drink
                         }
                     }
-                } // TODO: replace with your icon mapping using (optionDef.key, choice.label)
+                }
             )
             Spacer(modifier = Modifier.height(16.dp))
         }
@@ -280,14 +280,14 @@ fun DetailsScreen(
                     modifier = Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(primaryLight)
+                        .background(MaterialTheme.colorScheme.primaryContainer)
                         .clickable { onUpdateQuantity(quantity - 1) },
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = "-",
                         style = MaterialTheme.typography.displayLarge,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                 }
                 Text(
@@ -299,14 +299,14 @@ fun DetailsScreen(
                     modifier = Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(primaryLight)
+                        .background(MaterialTheme.colorScheme.primaryContainer)
                         .clickable { onUpdateQuantity(quantity + 1) },
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = "+",
                         style = MaterialTheme.typography.displayLarge,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                 }
             }
@@ -337,7 +337,7 @@ fun DetailsScreen(
                 .height(56.dp),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = onPrimaryContainerLight
+                containerColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
         ) {
             Text(
@@ -391,7 +391,7 @@ private fun OptionChoiceButton(
     modifier: Modifier = Modifier
 ) {
     val bgColor by animateColorAsState(
-        targetValue = if (isSelected) onPrimaryContainerLight else Color.Transparent,
+        targetValue = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else Color.Transparent,
         animationSpec = tween(300),
         label = "optionBg"
     )

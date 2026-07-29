@@ -24,6 +24,9 @@ class RedeemRewardsViewModel(
     private val _totalPoints = MutableStateFlow(0)
     val totalPoints: StateFlow<Int> = _totalPoints.asStateFlow()
 
+    private val _redeemMessage = MutableStateFlow<String?>(null)
+    val redeemMessage: StateFlow<String?> = _redeemMessage.asStateFlow()
+
     init {
         viewModelScope.launch {
             rewardsRepository.getAllRedeemableItems().collect { _redeemableItems.value = it }
@@ -35,8 +38,18 @@ class RedeemRewardsViewModel(
 
     fun redeemItem(item: RedeemableItem) {
         viewModelScope.launch {
-            rewardsRepository.redeemItem(item.pointsCost)
+            val success = rewardsRepository.redeemItem(item.pointsCost)
+            if (success) {
+                rewardsRepository.createVoucher(item.name, item.pointsCost)
+                _redeemMessage.value = "${item.name} redeemed successfully!"
+            } else {
+                _redeemMessage.value = "Not enough points to redeem ${item.name}."
+            }
         }
+    }
+
+    fun clearMessage() {
+        _redeemMessage.value = null
     }
 
     companion object {

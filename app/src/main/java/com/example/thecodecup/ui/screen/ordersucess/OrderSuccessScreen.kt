@@ -26,7 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.thecodecup.R
-import com.example.thecodecup.ui.theme.onPrimaryContainerLight
+
 
 @Composable
 fun OrderSuccessScreen(
@@ -42,7 +42,7 @@ fun OrderSuccessScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        HorizontalDivider(thickness = 2.dp, color = Color.Black)
+        HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.outlineVariant)
 
         Spacer(modifier = Modifier.height(32.dp))
 
@@ -88,7 +88,7 @@ fun OrderSuccessScreen(
                 .height(56.dp),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = onPrimaryContainerLight
+                containerColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
         ) {
             Text(

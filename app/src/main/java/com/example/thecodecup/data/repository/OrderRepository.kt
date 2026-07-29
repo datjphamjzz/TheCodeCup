@@ -11,6 +11,7 @@ interface OrderRepository {
     fun getOrderItems(orderId: Int): Flow<List<OrderItem>>
     suspend fun placeOrder(order: Order, items: List<OrderItem>): Long
     suspend fun updateOrderStatus(order: Order)
+    suspend fun updateRating(orderId: Int, rating: Int)
 }
 
 class OrderRepositoryImpl(
@@ -30,4 +31,6 @@ class OrderRepositoryImpl(
     }
 
     override suspend fun updateOrderStatus(order: Order) = orderDao.update(order)
+
+    override suspend fun updateRating(orderId: Int, rating: Int) = orderDao.updateRating(orderId, rating)
 }

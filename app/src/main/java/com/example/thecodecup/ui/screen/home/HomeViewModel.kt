@@ -27,6 +27,15 @@ class HomeViewModel(
     private val _loyaltyCard = MutableStateFlow<LoyaltyCard?>(null)
     val loyaltyCard: StateFlow<LoyaltyCard?> = _loyaltyCard.asStateFlow()
 
+    private val _claimMessage = MutableStateFlow<String?>(null)
+    val claimMessage: StateFlow<String?> = _claimMessage.asStateFlow()
+
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
+
+    private val _isSearching = MutableStateFlow(false)
+    val isSearching: StateFlow<Boolean> = _isSearching.asStateFlow()
+
     init {
         viewModelScope.launch {
             coffeeRepository.getAllCoffeeItems().collect { _coffeeItems.value = it }
@@ -38,8 +47,28 @@ class HomeViewModel(
 
     fun onResetStamps() {
         viewModelScope.launch {
+            rewardsRepository.awardPoints(-2, 20)
             rewardsRepository.resetStamps()
+            _claimMessage.value = "You earned 20 bonus points!"
         }
+    }
+
+    fun clearClaimMessage() {
+        _claimMessage.value = null
+    }
+
+    fun onSearchQueryChange(query: String) {
+        _searchQuery.value = query
+    }
+
+    fun onToggleSearch() {
+        _isSearching.value = true
+        _searchQuery.value = ""
+    }
+
+    fun onCloseSearch() {
+        _isSearching.value = false
+        _searchQuery.value = ""
     }
 
     companion object {

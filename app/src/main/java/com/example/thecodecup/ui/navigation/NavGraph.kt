@@ -108,11 +108,14 @@ fun NavGraph(
         ) {
             composable(NavRoutes.REWARDS) {
                 RewardsScreenRoute(
-                    onRedeemClick = { navController.navigate(NavRoutes.REDEEM_REWARDS) }
+                    onRedeemClick = { navController.navigate(NavRoutes.REDEEM_REWARDS) },
+                    onNavigateToCart = { navController.navigateToTab(NavRoutes.CART_TAB) }
                 )
             }
             composable(NavRoutes.REDEEM_REWARDS) {
-                RedeemRewardsScreenRoute()
+                RedeemRewardsScreenRoute(
+                    onBackClick = { navController.popBackStack() }
+                )
             }
         }
 

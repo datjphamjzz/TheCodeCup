@@ -30,7 +30,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.thecodecup.data.model.CoffeeItem
-import com.example.thecodecup.ui.theme.primaryLight
+
 
 @Composable
 fun CoffeeListItem(
@@ -44,7 +44,7 @@ fun CoffeeListItem(
             .clickable(onClick = { onClick() }),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = primaryLight // Light gray from the mockup
+            containerColor = MaterialTheme.colorScheme.primaryContainer
         )
     ) {
         Column(

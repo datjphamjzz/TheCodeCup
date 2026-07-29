@@ -55,6 +55,12 @@ class MyOrdersViewModel(
         }
     }
 
+    fun rateOrder(orderId: Int, rating: Int) {
+        viewModelScope.launch {
+            orderRepository.updateRating(orderId, rating)
+        }
+    }
+
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {

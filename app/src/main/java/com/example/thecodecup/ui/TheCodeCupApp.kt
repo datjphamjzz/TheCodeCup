@@ -8,7 +8,8 @@ import com.example.thecodecup.ui.theme.TheCodeCupTheme
 @Composable
 fun TheCodeCupApp() {
     val app = LocalContext.current.applicationContext as TheCodeCupApplication
-    TheCodeCupTheme {
+    val isDarkMode = app.container.themePreferences.isDarkMode
+    TheCodeCupTheme(darkTheme = isDarkMode, dynamicColor = false) {
         MainScaffold()
     }
 }

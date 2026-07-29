@@ -23,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -42,7 +43,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.thecodecup.R
 import com.example.thecodecup.data.model.UserProfile
-import com.example.thecodecup.ui.theme.primaryLight
+
 
 @Composable
 fun ProfileScreenRoute() {
@@ -53,13 +54,15 @@ fun ProfileScreenRoute() {
     ProfileScreen(
         profile = profile,
         isEditing = isEditing,
+        isDarkMode = viewModel.themePreferences.isDarkMode,
         onToggleEdit = viewModel::toggleEditing,
         onSave = { name, email, phone, address ->
             profile?.let {
                 viewModel.saveProfile(it.copy(name = name, email = email, phone = phone, address = address))
             }
         },
-        onCancel = viewModel::toggleEditing
+        onCancel = viewModel::toggleEditing,
+        onToggleDarkMode = viewModel::toggleDarkMode
     )
 }
 
@@ -67,9 +70,11 @@ fun ProfileScreenRoute() {
 fun ProfileScreen(
     profile: UserProfile?,
     isEditing: Boolean,
+    isDarkMode: Boolean,
     onToggleEdit: () -> Unit,
     onSave: (name: String, email: String, phone: String, address: String) -> Unit,
     onCancel: () -> Unit,
+    onToggleDarkMode: () -> Unit,
 ) {
     var editedName by remember { mutableStateOf("") }
     var editedEmail by remember { mutableStateOf("") }
@@ -113,7 +118,7 @@ fun ProfileScreen(
                 }
             }
             Spacer(modifier = Modifier.height(5.dp))
-            HorizontalDivider(thickness = 2.dp, color = Color.Black)
+            HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.outlineVariant)
         }
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -145,7 +150,7 @@ fun ProfileScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
                 .background(
-                    color = primaryLight,
+                    color = MaterialTheme.colorScheme.primaryContainer,
                     shape = RoundedCornerShape(10.dp)
                 )
                 .padding(16.dp)
@@ -208,14 +213,34 @@ fun ProfileScreen(
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     ProfileInfoRow(label = "Name", value = profile?.name ?: "-")
-                    HorizontalDivider(thickness = 1.dp, color = Color.White)
+                    HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
                     ProfileInfoRow(label = "Email", value = profile?.email ?: "-")
-                    HorizontalDivider(thickness = 1.dp, color = Color.White)
+                    HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
                     ProfileInfoRow(label = "Phone", value = profile?.phone ?: "-")
-                    HorizontalDivider(thickness = 1.dp, color = Color.White)
+                    HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
                     ProfileInfoRow(label = "Address", value = profile?.address ?: "-")
                 }
             }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Dark Mode",
+                style = MaterialTheme.typography.displayLarge,
+                fontSize = 16.sp
+            )
+            Switch(
+                checked = isDarkMode,
+                onCheckedChange = { onToggleDarkMode() }
+            )
         }
     }
 }

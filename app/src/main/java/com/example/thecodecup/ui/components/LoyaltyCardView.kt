@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.dp
 import com.example.thecodecup.R
 import com.example.thecodecup.data.model.LoyaltyCard
 import com.example.thecodecup.ui.theme.TheCodeCupTheme
-import com.example.thecodecup.ui.theme.onTertiaryContainerLight
-import com.example.thecodecup.ui.theme.primaryLight
+
+
 
 @Composable
 fun LoyaltyCardView(
@@ -57,7 +57,7 @@ fun LoyaltyCardView(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    color = primaryLight, // Pink background from the mockup
+                    color = MaterialTheme.colorScheme.primaryContainer,
                     shape = RoundedCornerShape(10.dp)
                 )
                 .padding(horizontal = 12.dp, vertical = 24.dp)
@@ -75,7 +75,7 @@ fun LoyaltyCardView(
                         // Replace with painterResource(id = R.drawable.your_cup_icon) for custom vector
                         painter = painterResource(R.drawable.ic_drink),
                         contentDescription = if (isEarned) "Earned Stamp" else "Unearned Stamp",
-                        tint = if (isEarned) onTertiaryContainerLight else Color(0xffffdddd),
+                        tint = if (isEarned) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
                         modifier = Modifier.size(32.dp)
                     )
                 }
@@ -96,7 +96,7 @@ fun LoyaltyCardView(
                 onClick = onResetStamps,
                 modifier = Modifier.align(Alignment.End),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = onTertiaryContainerLight
+                    containerColor = MaterialTheme.colorScheme.onTertiaryContainer
                 )
             ) {
                 Text(text = "Claim Reward & Reset")

@@ -15,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -24,8 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.thecodecup.R
 import com.example.thecodecup.ui.navigation.NavRoutes
-import com.example.thecodecup.ui.theme.onPrimaryContainerLight
-import com.example.thecodecup.ui.theme.primaryContainerLight
+
 
 data class BottomNavItem(
     val title: String,
@@ -51,7 +51,7 @@ fun BottomNavBar(
             .fillMaxWidth()
             .padding(16.dp)
             .clip(RoundedCornerShape(percent = 50))
-            .background(primaryContainerLight)
+            .background(MaterialTheme.colorScheme.primaryContainer)
             .padding(horizontal = 8.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -60,7 +60,7 @@ fun BottomNavBar(
             val isSelected = currentRoute == item.route
 
             val bgColor by animateColorAsState(
-                targetValue = if (isSelected) onPrimaryContainerLight else Color.Transparent,
+                targetValue = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else Color.Transparent,
                 animationSpec = tween(durationMillis = 300),
                 label = "bgColor"
             )

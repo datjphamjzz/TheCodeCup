@@ -4,10 +4,13 @@ import android.content.Context
 import androidx.room.Room
 import com.example.thecodecup.data.local.DatabaseSeed
 import com.example.thecodecup.data.local.TheCodeCupDatabase
+import com.example.thecodecup.data.local.ThemePreferences
 import com.example.thecodecup.data.repository.CartRepository
 import com.example.thecodecup.data.repository.CartRepositoryImpl
 import com.example.thecodecup.data.repository.CoffeeRepository
 import com.example.thecodecup.data.repository.CoffeeRepositoryImpl
+import com.example.thecodecup.data.repository.PromoCodeRepository
+import com.example.thecodecup.data.repository.PromoCodeRepositoryImpl
 import com.example.thecodecup.data.repository.OrderRepository
 import com.example.thecodecup.data.repository.OrderRepositoryImpl
 import com.example.thecodecup.data.repository.RewardsRepository
@@ -25,6 +28,8 @@ interface AppContainer {
     val orderRepository: OrderRepository
     val userRepository: UserRepository
     val rewardsRepository: RewardsRepository
+    val themePreferences: ThemePreferences
+    val promoCodeRepository: PromoCodeRepository
 }
 
 class DefaultAppContainer(context: Context) : AppContainer {
@@ -68,7 +73,16 @@ class DefaultAppContainer(context: Context) : AppContainer {
         RewardsRepositoryImpl(
             database.loyaltyCardDao(),
             database.rewardPointsEntryDao(),
-            database.redeemableItemDao()
+            database.redeemableItemDao(),
+            database.redeemedRewardDao()
         )
+    }
+
+    override val themePreferences: ThemePreferences by lazy {
+        ThemePreferences(context)
+    }
+
+    override val promoCodeRepository: PromoCodeRepository by lazy {
+        PromoCodeRepositoryImpl(database.promoCodeDao())
     }
 }

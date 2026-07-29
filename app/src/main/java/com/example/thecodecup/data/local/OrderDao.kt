@@ -22,4 +22,7 @@ interface OrderDao {
 
     @Update
     suspend fun update(order: Order)
+
+    @Query("UPDATE `order` SET rating = :rating WHERE id = :orderId")
+    suspend fun updateRating(orderId: Int, rating: Int)
 }
