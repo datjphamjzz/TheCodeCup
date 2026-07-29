@@ -86,8 +86,8 @@ fun NavGraph(
                     onTrackOrder = {
                         navController.navigateToTab(NavRoutes.ORDERS_TAB)
                     },
-                    onBackToHome = {
-                        navController.navigateToTab(NavRoutes.HOME_TAB)
+                    onBackToCart = {
+                        navController.popBackStack()
                     }
                 )
             }

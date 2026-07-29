@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.Flow
 interface OrderRepository {
     fun getAllOrders(): Flow<List<Order>>
     fun getOrdersByStatus(status: OrderStatus): Flow<List<Order>>
+    fun getOrderItems(orderId: Int): Flow<List<OrderItem>>
     suspend fun placeOrder(order: Order, items: List<OrderItem>): Long
     suspend fun updateOrderStatus(order: Order)
 }
@@ -19,6 +20,8 @@ class OrderRepositoryImpl(
     override fun getAllOrders(): Flow<List<Order>> = orderDao.getAllOrders()
 
     override fun getOrdersByStatus(status: OrderStatus): Flow<List<Order>> = orderDao.getOrdersByStatus(status)
+
+    override fun getOrderItems(orderId: Int): Flow<List<OrderItem>> = orderItemDao.getItemsForOrder(orderId)
 
     override suspend fun placeOrder(order: Order, items: List<OrderItem>): Long {
         val orderId = orderDao.insert(order)

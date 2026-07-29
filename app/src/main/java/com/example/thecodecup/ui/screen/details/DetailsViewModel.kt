@@ -13,11 +13,12 @@ import com.example.thecodecup.data.model.ItemOptionsConfig
 import com.example.thecodecup.data.repository.CartRepository
 import com.example.thecodecup.data.repository.CoffeeRepository
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.launch
 
 class DetailsViewModel(
@@ -27,6 +28,10 @@ class DetailsViewModel(
 
     private val _coffeeItem = MutableStateFlow<CoffeeItem?>(null)
     val coffeeItem: StateFlow<CoffeeItem?> = _coffeeItem.asStateFlow()
+
+    val cartItemCount: StateFlow<Int> = cartRepository.getAllCartItems()
+        .map { it.size }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
 
     private val _quantity = MutableStateFlow(1)
     val quantity: StateFlow<Int> = _quantity.asStateFlow()

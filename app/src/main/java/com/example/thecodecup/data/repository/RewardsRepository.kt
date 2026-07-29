@@ -9,6 +9,7 @@ interface RewardsRepository {
     fun getLoyaltyCard(): Flow<LoyaltyCard?>
     suspend fun getLoyaltyCardOnce(): LoyaltyCard?
     suspend fun incrementStamp()
+    suspend fun incrementStamps(count: Int)
     suspend fun resetStamps()
     fun getAllPointsEntries(): Flow<List<RewardPointsEntry>>
     fun getTotalPoints(): Flow<Int>
@@ -29,11 +30,26 @@ class RewardsRepositoryImpl(
     override suspend fun getLoyaltyCardOnce(): LoyaltyCard? = loyaltyCardDao.getLoyaltyCardOnce()
 
     override suspend fun incrementStamp() {
-        // TODO: increment stampCount by 1, cap at 8
+        val card = loyaltyCardDao.getLoyaltyCardOnce()
+        if (card != null) {
+            val newCount = (card.stampCount + 1).coerceAtMost(10)
+            loyaltyCardDao.update(card.copy(stampCount = newCount))
+        }
+    }
+
+    override suspend fun incrementStamps(count: Int) {
+        val card = loyaltyCardDao.getLoyaltyCardOnce()
+        if (card != null) {
+            val newCount = (card.stampCount + count).coerceAtMost(10)
+            loyaltyCardDao.update(card.copy(stampCount = newCount))
+        }
     }
 
     override suspend fun resetStamps() {
-        // TODO: set stampCount to 0
+        val card = loyaltyCardDao.getLoyaltyCardOnce()
+        if (card != null) {
+            loyaltyCardDao.update(card.copy(stampCount = 0))
+        }
     }
 
     override fun getAllPointsEntries(): Flow<List<RewardPointsEntry>> = rewardPointsEntryDao.getAllEntries()
@@ -41,7 +57,9 @@ class RewardsRepositoryImpl(
     override fun getTotalPoints(): Flow<Int> = rewardPointsEntryDao.getTotalPoints()
 
     override suspend fun awardPoints(orderId: Int, points: Int) {
-        // TODO: insert RewardPointsEntry
+        rewardPointsEntryDao.insert(
+            RewardPointsEntry(orderId = orderId, pointsAwarded = points, date = System.currentTimeMillis())
+        )
     }
 
     override fun getAllRedeemableItems(): Flow<List<RedeemableItem>> = redeemableItemDao.getAllRedeemableItems()
