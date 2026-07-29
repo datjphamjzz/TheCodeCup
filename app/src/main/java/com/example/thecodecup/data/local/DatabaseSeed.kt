@@ -12,16 +12,16 @@ object DatabaseSeed {
     private val placeholderImage = R.drawable.ic_launcher_foreground
 
     private val coffeeItems = listOf(
-        CoffeeItem(1, "Americano", "Espresso shots topped with hot water", 3.50, placeholderImage, ItemType.COFFEE),
-        CoffeeItem(2, "Cappuccino", "Espresso with steamed milk foam", 4.00, placeholderImage, ItemType.COFFEE),
-        CoffeeItem(3, "Mocha", "Espresso with chocolate and steamed milk", 4.50, placeholderImage, ItemType.COFFEE),
-        CoffeeItem(4, "Flat White", "Espresso with velvety microfoam", 4.00, placeholderImage, ItemType.COFFEE),
-        CoffeeItem(5, "Orange Juice", "Freshly squeezed orange juice", 3.00, placeholderImage, ItemType.JUICE),
-        CoffeeItem(6, "Apple Juice", "Crisp apple juice", 2.50, placeholderImage, ItemType.JUICE),
-        CoffeeItem(7, "Cheesecake", "Creamy New York style cheesecake", 5.00, placeholderImage, ItemType.DESSERT),
-        CoffeeItem(8, "Chocolate Brownie", "Rich fudge brownie with walnuts", 4.50, placeholderImage, ItemType.DESSERT),
-        CoffeeItem(9, "Matcha Latte", "Ceremonial matcha whisked with steamed milk", 4.00, placeholderImage, ItemType.TEA),
-        CoffeeItem(10, "Earl Grey", "Classic bergamot-infused black tea", 3.00, placeholderImage, ItemType.TEA),
+        CoffeeItem(1, "Americano", "Espresso shots topped with hot water", 3.50, R.drawable.p_americano, ItemType.COFFEE),
+        CoffeeItem(2, "Cappuccino", "Espresso with steamed milk foam", 4.00, R.drawable.p_cappuccino, ItemType.COFFEE),
+        CoffeeItem(3, "Mocha", "Espresso with chocolate and steamed milk", 4.50, R.drawable.p_mocha, ItemType.COFFEE),
+        CoffeeItem(4, "Flat White", "Espresso with velvety microfoam", 4.00, R.drawable.p_flatwhite, ItemType.COFFEE),
+        CoffeeItem(5, "Orange Juice", "Freshly squeezed orange juice", 3.00, R.drawable.p_orange_juice, ItemType.JUICE),
+        CoffeeItem(6, "Apple Juice", "Crisp apple juice", 2.50, R.drawable.p_apple_juice, ItemType.JUICE),
+        CoffeeItem(7, "Cheesecake", "Creamy New York style cheesecake", 5.00, R.drawable.p_cheesecake, ItemType.DESSERT),
+        CoffeeItem(8, "Chocolate Brownie", "Rich fudge brownie with walnuts", 4.50, R.drawable.p_chocolate_brownie, ItemType.DESSERT),
+        CoffeeItem(9, "Matcha Latte", "Ceremonial matcha whisked with steamed milk", 4.00, R.drawable.p_matcha_latte, ItemType.TEA),
+        CoffeeItem(10, "Earl Grey", "Classic bergamot-infused black tea", 3.00, R.drawable.p_earl_grey, ItemType.TEA),
     )
 
     private val redeemableItems = listOf(

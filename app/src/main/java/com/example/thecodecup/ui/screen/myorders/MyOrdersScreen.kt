@@ -44,6 +44,7 @@ import com.example.thecodecup.ui.theme.primaryLight
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.compose.ui.platform.LocalLocale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -174,7 +175,7 @@ fun MyOrdersScreen(
 @Composable
 private fun OrderCard(orderWithItems: OrderWithItems, isOngoing: Boolean) {
     val order = orderWithItems.order
-    val dateFormat = SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.getDefault())
+    val dateFormat = SimpleDateFormat("MMM dd, yyyy HH:mm", LocalLocale.current.platformLocale)
     val formattedDate = dateFormat.format(Date(order.orderDate))
 
     Card(

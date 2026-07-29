@@ -23,7 +23,7 @@ import com.example.thecodecup.data.model.UserProfile
         RewardPointsEntry::class,
         RedeemableItem::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 @TypeConverters(Converters::class)

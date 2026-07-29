@@ -2,6 +2,7 @@ package com.example.thecodecup.ui.screen.details
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -168,13 +169,12 @@ fun DetailsScreen(
                     .clip(RoundedCornerShape(12.dp))
                     .background(Color.White)
             ) {
-                Icon(
+                Image(
                     painter = painterResource(id = coffeeItem.imageRes),
                     contentDescription = coffeeItem.name,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(24.dp),
-                    tint = MaterialTheme.colorScheme.primary
                 )
             }
         }
